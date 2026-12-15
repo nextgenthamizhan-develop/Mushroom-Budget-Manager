@@ -182,6 +182,11 @@
 
 
 
+
+    /* Ledger Records: fixed-height scroll area (page stays short) */
+    .ledger-scroll { max-height: 58dvh; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    @media (min-width: 1024px) { .ledger-scroll { max-height: 520px; } }
+    .ledger-scroll thead th { position: sticky; top: 0; background: #fff; z-index: 5; box-shadow: 0 1px 0 #e7e5e4; }
     .net-hero #statNetBalance { color: #ffffff; }
     .net-hero #statNetLabel { color: #c9d4ae; }
     @media (max-width: 640px) {
@@ -608,7 +613,7 @@
           </div>
 
           <!-- DESKTOP TABLE VIEW -->
-          <div class="hidden sm:block overflow-x-auto flex-grow custom-scrollbar">
+          <div class="hidden sm:block overflow-x-auto overflow-y-auto flex-grow custom-scrollbar ledger-scroll">
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="bg-stone-100/75 text-stone-600 uppercase text-[11px] font-semibold tracking-wider border-b border-stone-200">
                 <tr>
@@ -625,7 +630,7 @@
           </div>
 
           <!-- MOBILE CARD VIEW -->
-          <div id="recordsMobileList" class="sm:hidden flex-grow p-2.5 space-y-2"></div>
+          <div id="recordsMobileList" class="sm:hidden flex-grow p-2.5 space-y-2 ledger-scroll custom-scrollbar"></div>
 
           <div id="emptyState" class="hidden flex flex-col items-center justify-center p-8 sm:p-12 text-center">
             <div class="p-3 bg-stone-100 text-stone-400 rounded-2xl mb-2">
