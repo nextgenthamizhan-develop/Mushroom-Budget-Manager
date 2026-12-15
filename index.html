@@ -179,6 +179,20 @@
     }
     .custom-scrollbar::-webkit-scrollbar { height: 4px; width: 4px; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 9999px; }
+
+
+    /* Screen-fit fixes: nothing wider than the phone */
+    body { overflow-x: clip; }
+    main, section, .grid > div, .flex > div { min-width: 0; }
+    input[type="date"], input[type="month"] { max-width: 100%; }
+    @media (max-width: 640px) {
+      main { padding-left: 0.65rem; padding-right: 0.65rem; }
+      .net-hero-amount { color: #fff; }
+    }
+    .qty-step-btn { width: 3.2rem; border-radius: 0.9rem; border: 1px solid #d6d3d1; background: #fff; font-size: 1.4rem; font-weight: 700; color: #3a4a27; box-shadow: 0 3px 10px rgba(58,74,39,.08); }
+    .qty-step-btn:active { transform: scale(.95); background: #f0f3e4; }
+    .qty-chip { padding: 0.45rem 0.8rem; border-radius: 9999px; border: 1px solid #c9d4ae; background: #f4f6ec; color: #3a4a27; font-size: 0.78rem; font-weight: 700; }
+    .qty-chip:active { transform: scale(.95); background: #e3ead0; }
     /* ===== Design v2: beautiful mobile-first polish ===== */
     body { background: linear-gradient(180deg, #f4f6ec 0%, #eef1e2 55%, #f7f5ee 100%) !important; }
     header { background: linear-gradient(120deg, #273419 0%, #3a4a27 55%, #4e6235 100%) !important; box-shadow: 0 10px 30px rgba(39,52,25,.25); }
@@ -241,13 +255,13 @@
 
   <!-- Top Navigation Header -->
   <header class="bg-spore-700 text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
-      <div class="flex items-center space-x-2.5">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex justify-between items-center gap-2 min-w-0">
+      <div class="flex items-center space-x-2.5 min-w-0">
         <div class="bg-amber-100 text-spore-800 p-2 rounded-xl flex items-center justify-center shadow-inner">
           <i data-lucide="sprout" class="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5]"></i>
         </div>
         <div>
-          <h1 class="text-base sm:text-xl font-bold tracking-tight leading-tight flex items-center gap-1.5">
+          <h1 class="text-base sm:text-xl font-bold tracking-tight leading-tight flex items-center gap-1.5 whitespace-nowrap">
             Farm Ledger
             <span class="text-[10px] bg-amber-500/20 text-amber-200 border border-amber-400/30 px-1.5 py-0.5 rounded-full font-medium">Cloud</span>
           </h1>
@@ -256,10 +270,10 @@
       </div>
       
       <!-- Right Toolbar -->
-      <div class="flex items-center space-x-2">
+      <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
         <div class="flex items-center gap-1 bg-spore-800/80 border border-spore-600 px-2 py-1 rounded-lg text-xs font-medium">
           <span id="cloudDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span id="cloudStatusText" class="text-spore-200 text-[11px]">Connecting</span>
+          <span id="cloudStatusText" class="text-spore-200 text-[11px] hidden min-[430px]:inline">Connecting</span>
         </div>
 
         <div class="flex items-center bg-spore-800/80 rounded-lg px-2 py-1 border border-spore-600">
@@ -276,7 +290,7 @@
         <!-- User Profile Nav Badge -->
         <div id="userNavBadge" class="hidden items-center gap-1.5 bg-spore-800/90 border border-spore-600 rounded-lg px-2 py-1">
           <i data-lucide="user" class="w-3.5 h-3.5 text-amber-300"></i>
-          <span id="userEmailText" class="text-[11px] max-w-[85px] sm:max-w-[140px] truncate font-medium text-spore-100">user@mail.com</span>
+          <span id="userEmailText" class="text-[11px] max-w-[58px] sm:max-w-[140px] truncate font-medium text-spore-100">user@mail.com</span>
           <button onclick="handleLogout()" title="Log Out" class="ml-1 text-spore-300 hover:text-white">
             <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
           </button>
@@ -297,7 +311,7 @@
 
     <!-- Filter Bar -->
     <section class="bg-white p-3 sm:p-4 rounded-2xl shadow-sm border border-stone-200 flex flex-col md:flex-row md:items-center justify-between gap-3 flex-wrap">
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 custom-scrollbar">
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 custom-scrollbar w-full min-w-0">
         <span class="text-[11px] font-semibold text-stone-500 uppercase tracking-wider flex items-center gap-1 shrink-0">
           <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Period:
         </span>
@@ -307,19 +321,19 @@
         <button onclick="setFilter('month')" id="btn-filter-month" class="filter-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition bg-spore-600 text-white border-spore-600 shadow-sm shrink-0">This Month</button>
       </div>
 
-      <div class="flex items-center gap-1.5 text-xs flex-wrap">
+      <div class="flex items-center gap-1.5 text-xs flex-wrap w-full min-w-0">
         <span class="text-stone-500 font-medium">Month:</span>
         <button onclick="shiftMonth(-1)" title="Previous month" class="p-1.5 hover:bg-stone-100 rounded-lg border border-stone-300 text-stone-600 bg-white"><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i></button>
-        <input type="month" id="filterMonth" onchange="applyMonthFilter()" class="border border-stone-300 rounded-lg px-2 py-1 text-xs focus:ring-1 focus:ring-spore-600 bg-white">
+        <input type="month" id="filterMonth" onchange="applyMonthFilter()" class="border border-stone-300 rounded-lg px-2 py-1.5 text-xs focus:ring-1 focus:ring-spore-600 bg-white min-w-0 flex-1 sm:flex-none">
         <button onclick="shiftMonth(1)" title="Next month" class="p-1.5 hover:bg-stone-100 rounded-lg border border-stone-300 text-stone-600 bg-white"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>
         <span id="selectedMonthLabel" class="font-semibold text-spore-700 whitespace-nowrap"></span>
       </div>
 
-      <div class="flex items-center gap-2 text-xs flex-wrap">
+      <div class="flex items-center gap-2 text-xs flex-wrap w-full min-w-0">
         <span class="text-stone-500 font-medium">Custom:</span>
-        <input type="date" id="filterStartDate" onchange="applyCustomRange()" class="border border-stone-300 rounded-lg px-2 py-1 text-xs focus:ring-1 focus:ring-spore-600 bg-white">
+        <input type="date" id="filterStartDate" onchange="applyCustomRange()" class="border border-stone-300 rounded-lg px-2 py-1.5 text-xs focus:ring-1 focus:ring-spore-600 bg-white min-w-0 flex-1 sm:flex-none">
         <span class="text-stone-400">to</span>
-        <input type="date" id="filterEndDate" onchange="applyCustomRange()" class="border border-stone-300 rounded-lg px-2 py-1 text-xs focus:ring-1 focus:ring-spore-600 bg-white">
+        <input type="date" id="filterEndDate" onchange="applyCustomRange()" class="border border-stone-300 rounded-lg px-2 py-1.5 text-xs focus:ring-1 focus:ring-spore-600 bg-white min-w-0 flex-1 sm:flex-none">
         <button onclick="clearCustomRange()" title="Clear Range" class="p-1 hover:bg-stone-100 rounded text-stone-500">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
         </button>
@@ -431,25 +445,40 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-2">
-              <div>
-                <label class="block text-xs font-medium text-stone-600 mb-1" id="saleQtyLabel">How many kg? *</label>
-                <input type="number" inputmode="decimal" step="any" min="0.01" id="saleQty" required placeholder="5" oninput="calculateSaleTotal()" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1.5">Unit</label>
+              <div class="grid grid-cols-5 gap-1.5" id="unitBtnRow">
+                <button type="button" data-unit="kg" onclick="setSaleUnit('kg')" class="unit-btn py-2.5 rounded-xl border text-xs font-bold transition">kg</button>
+                <button type="button" data-unit="200g" onclick="setSaleUnit('200g')" class="unit-btn py-2.5 rounded-xl border text-xs font-bold transition">200g</button>
+                <button type="button" data-unit="250g" onclick="setSaleUnit('250g')" class="unit-btn py-2.5 rounded-xl border text-xs font-bold transition">250g</button>
+                <button type="button" data-unit="500g" onclick="setSaleUnit('500g')" class="unit-btn py-2.5 rounded-xl border text-xs font-bold transition">500g</button>
+                <button type="button" data-unit="boxes" onclick="setSaleUnit('boxes')" class="unit-btn py-2.5 rounded-xl border text-xs font-bold transition">Box</button>
               </div>
-              <div>
-                <label class="block text-xs font-medium text-stone-600 mb-1">Unit</label>
-                <select id="saleUnit" onchange="onSaleUnitChange()" class="w-full px-2 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white">
-                  <option value="kg">kg</option>
-                  <option value="200g">200g pack</option>
-                  <option value="250g">250g pack</option>
-                  <option value="500g">500g pack</option>
-                  <option value="boxes">boxes</option>
-                </select>
+              <select id="saleUnit" class="hidden">
+                <option value="kg">kg</option>
+                <option value="200g">200g pack</option>
+                <option value="250g">250g pack</option>
+                <option value="500g">500g pack</option>
+                <option value="boxes">boxes</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1.5" id="saleQtyLabel">How many kg? *</label>
+              <div class="flex items-stretch gap-2">
+                <button type="button" onclick="stepQty(-1)" class="qty-step-btn" aria-label="Decrease">−</button>
+                <div class="relative flex-1">
+                  <input type="number" inputmode="decimal" step="any" min="0.01" id="saleQty" required placeholder="5" oninput="calculateSaleTotal()" class="w-full px-3 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-center text-lg font-bold">
+                  <span id="saleQtySuffix" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-stone-400">kg</span>
+                </div>
+                <button type="button" onclick="stepQty(1)" class="qty-step-btn" aria-label="Increase">+</button>
               </div>
-              <div>
-                <label class="block text-xs font-medium text-stone-600 mb-1" id="salePriceLabel">Price / kg *</label>
-                <input type="number" inputmode="decimal" step="any" min="0" id="salePrice" required placeholder="400" oninput="calculateSaleTotal()" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-              </div>
+              <div id="qtyChips" class="flex gap-1.5 mt-2 flex-wrap"></div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1.5" id="salePriceLabel">Price / kg *</label>
+              <input type="number" inputmode="decimal" step="any" min="0" id="salePrice" required placeholder="400" oninput="calculateSaleTotal()" class="w-full px-3 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
             </div>
 
             <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl px-3.5 py-2.5 flex justify-between items-center">
@@ -572,7 +601,7 @@
               <button id="clearAllBtn" onclick="clearAllRecordsPrompt()" title="Delete all records and start empty" class="no-print flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 transition disabled:opacity-40 disabled:pointer-events-none">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear All
               </button>
-              <div class="relative flex-1 sm:flex-initial">
+              <div class="relative flex-1 sm:flex-initial min-w-0">
                 <i data-lucide="search" class="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
                 <input type="text" id="searchRecordsInput" oninput="renderRecords()" placeholder="Search logs..." class="pl-8 pr-3 py-1.5 text-xs rounded-xl border border-stone-300 focus:outline-none focus:ring-1 focus:ring-spore-600 w-full sm:w-48 bg-white">
               </div>
@@ -793,6 +822,7 @@
       const monthInput = document.getElementById('filterMonth');
       if (monthInput) monthInput.value = selectedMonth;
       updateMonthUI();
+      setSaleUnit('kg');
       window.updateDashboard();
       lucide.createIcons();
     });
@@ -925,27 +955,60 @@
       return unit;
     }
 
-    function onSaleUnitChange() {
-      const unit = document.getElementById('saleUnit').value;
+    function setSaleUnit(unit) {
+      document.getElementById('saleUnit').value = unit;
+      document.querySelectorAll('.unit-btn').forEach(b => {
+        const active = b.dataset.unit === unit;
+        b.className = 'unit-btn py-2.5 rounded-xl border text-xs font-bold transition ' + (active
+          ? 'bg-emerald-700 text-white border-emerald-700 shadow-md'
+          : 'bg-white text-stone-600 border-stone-300 hover:bg-stone-50');
+      });
       const qtyInput = document.getElementById('saleQty');
       const qtyLabel = document.getElementById('saleQtyLabel');
       const priceLabel = document.getElementById('salePriceLabel');
+      const suffix = document.getElementById('saleQtySuffix');
+      const chips = document.getElementById('qtyChips');
+      let chipValues = [];
       if (unit === 'kg') {
         qtyLabel.textContent = 'How many kg? *';
         qtyInput.placeholder = '5';
         qtyInput.step = 'any'; qtyInput.min = '0.01';
         priceLabel.textContent = 'Price / kg *';
+        suffix.textContent = 'kg';
+        chipValues = [1, 2, 5, 10, 20];
       } else if (unit === 'boxes') {
-        qtyLabel.textContent = 'No. of boxes *';
+        qtyLabel.textContent = 'How many boxes? *';
         qtyInput.placeholder = '2';
         qtyInput.step = '1'; qtyInput.min = '1';
         priceLabel.textContent = 'Price / box *';
+        suffix.textContent = 'boxes';
+        chipValues = [1, 2, 5, 10];
       } else {
-        qtyLabel.textContent = 'No. of packs *';
+        qtyLabel.textContent = 'How many ' + unit + ' packs? *';
         qtyInput.placeholder = '10';
         qtyInput.step = '1'; qtyInput.min = '1';
         priceLabel.textContent = 'Price / pack *';
+        suffix.textContent = 'packs';
+        chipValues = [5, 10, 20, 50];
       }
+      chips.innerHTML = chipValues.map(v =>
+        `<button type="button" onclick="setQtyChip(${v})" class="qty-chip">${v}${unit === 'kg' ? ' kg' : ''}</button>`).join('');
+      calculateSaleTotal();
+    }
+
+    function setQtyChip(v) {
+      document.getElementById('saleQty').value = v;
+      calculateSaleTotal();
+    }
+
+    function stepQty(dir) {
+      const input = document.getElementById('saleQty');
+      const unit = document.getElementById('saleUnit').value;
+      let v = parseFloat(input.value) || 0;
+      v += dir * 1;
+      if (unit === 'kg') { if (v < 0.5) v = 0.5; v = Math.round(v * 2) / 2; }
+      else { if (v < 1) v = 1; v = Math.round(v); }
+      input.value = v;
       calculateSaleTotal();
     }
 
@@ -1277,16 +1340,15 @@
       const iconContainer = document.getElementById('balanceIconContainer');
 
       netEl.textContent = formatMoney(netBalance);
+      netEl.className = "text-2xl sm:text-2xl font-extrabold truncate net-hero-amount";
+      netLabel.className = "text-[10px] sm:text-[11px] font-medium mt-0.5 net-hero-sub";
+      iconContainer.className = "p-1.5 sm:p-2 rounded-xl net-hero-icon";
       if (netBalance >= 0) {
-        netEl.className = "text-base sm:text-2xl font-bold text-emerald-900 truncate";
+        netEl.style.color = "#ffffff";
         netLabel.textContent = "Positive - Paid income minus expenses";
-        netLabel.className = "text-[10px] sm:text-[11px] text-emerald-700 font-medium mt-0.5";
-        iconContainer.className = "p-1 sm:p-2 rounded-xl bg-emerald-200/80 text-emerald-900";
       } else {
-        netEl.className = "text-base sm:text-2xl font-bold text-rose-900 truncate";
+        netEl.style.color = "#fecdd3";
         netLabel.textContent = "Deficit - Paid income minus expenses";
-        netLabel.className = "text-[10px] sm:text-[11px] text-rose-700 font-medium mt-0.5";
-        iconContainer.className = "p-1 sm:p-2 rounded-xl bg-rose-200/80 text-rose-900";
       }
 
       document.getElementById('statTotalQuantity').textContent = `${totalQtyKg.toFixed(1)} kg`;
