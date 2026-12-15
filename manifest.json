@@ -1,0 +1,16 @@
+{
+  "name": "Farm Ledger - Mushroom Project",
+  "short_name": "Farm Ledger",
+  "description": "Mushroom farm sales and expense ledger with Paid/Pending tracking",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6ec",
+  "theme_color": "#3a4a27",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
