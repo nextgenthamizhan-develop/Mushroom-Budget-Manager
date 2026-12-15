@@ -451,40 +451,25 @@
               </div>
             </div>
 
-            <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1.5">Unit</label>
-              <div class="grid grid-cols-5 gap-1.5" id="unitBtnRow">
-                <button type="button" data-unit="kg" onclick="setSaleUnit('kg')" class="unit-btn py-2.5 rounded-xl border text-xs font-bold transition">kg</button>
-                <button type="button" data-unit="200g" onclick="setSaleUnit('200g')" class="unit-btn py-2.5 rounded-xl border text-xs font-bold transition">200g</button>
-                <button type="button" data-unit="250g" onclick="setSaleUnit('250g')" class="unit-btn py-2.5 rounded-xl border text-xs font-bold transition">250g</button>
-                <button type="button" data-unit="500g" onclick="setSaleUnit('500g')" class="unit-btn py-2.5 rounded-xl border text-xs font-bold transition">500g</button>
-                <button type="button" data-unit="boxes" onclick="setSaleUnit('boxes')" class="unit-btn py-2.5 rounded-xl border text-xs font-bold transition">Box</button>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-stone-600 mb-1" id="saleQtyLabel">How many kg? *</label>
+                <input type="number" inputmode="decimal" step="any" min="0.01" id="saleQty" required placeholder="5" oninput="calculateSaleTotal()" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
               </div>
-              <select id="saleUnit" class="hidden">
-                <option value="kg">kg</option>
-                <option value="200g">200g pack</option>
-                <option value="250g">250g pack</option>
-                <option value="500g">500g pack</option>
-                <option value="boxes">boxes</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1.5" id="saleQtyLabel">How many kg? *</label>
-              <div class="flex items-stretch gap-2">
-                <button type="button" onclick="stepQty(-1)" class="qty-step-btn" aria-label="Decrease">−</button>
-                <div class="relative flex-1">
-                  <input type="number" inputmode="decimal" step="any" min="0.01" id="saleQty" required placeholder="5" oninput="calculateSaleTotal()" class="w-full px-3 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-center text-lg font-bold">
-                  <span id="saleQtySuffix" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-stone-400">kg</span>
-                </div>
-                <button type="button" onclick="stepQty(1)" class="qty-step-btn" aria-label="Increase">+</button>
+              <div>
+                <label class="block text-xs font-medium text-stone-600 mb-1">Unit</label>
+                <select id="saleUnit" onchange="onSaleUnitChange()" class="w-full px-2 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white">
+                  <option value="kg">kg</option>
+                  <option value="200g">200g pack</option>
+                  <option value="250g">250g pack</option>
+                  <option value="500g">500g pack</option>
+                  <option value="boxes">boxes</option>
+                </select>
               </div>
-              <div id="qtyChips" class="flex gap-1.5 mt-2 flex-wrap"></div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1.5" id="salePriceLabel">Price / kg *</label>
-              <input type="number" inputmode="decimal" step="any" min="0" id="salePrice" required placeholder="400" oninput="calculateSaleTotal()" class="w-full px-3 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <div>
+                <label class="block text-xs font-medium text-stone-600 mb-1" id="salePriceLabel">Price / kg *</label>
+                <input type="number" inputmode="decimal" step="any" min="0" id="salePrice" required placeholder="400" oninput="calculateSaleTotal()" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              </div>
             </div>
 
             <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl px-3.5 py-2.5 flex justify-between items-center">
@@ -828,7 +813,6 @@
       const monthInput = document.getElementById('filterMonth');
       if (monthInput) monthInput.value = selectedMonth;
       updateMonthUI();
-      setSaleUnit('kg');
       window.updateDashboard();
       lucide.createIcons();
     });
@@ -961,60 +945,27 @@
       return unit;
     }
 
-    function setSaleUnit(unit) {
-      document.getElementById('saleUnit').value = unit;
-      document.querySelectorAll('.unit-btn').forEach(b => {
-        const active = b.dataset.unit === unit;
-        b.className = 'unit-btn py-2.5 rounded-xl border text-xs font-bold transition ' + (active
-          ? 'bg-emerald-700 text-white border-emerald-700 shadow-md'
-          : 'bg-white text-stone-600 border-stone-300 hover:bg-stone-50');
-      });
+    function onSaleUnitChange() {
+      const unit = document.getElementById('saleUnit').value;
       const qtyInput = document.getElementById('saleQty');
       const qtyLabel = document.getElementById('saleQtyLabel');
       const priceLabel = document.getElementById('salePriceLabel');
-      const suffix = document.getElementById('saleQtySuffix');
-      const chips = document.getElementById('qtyChips');
-      let chipValues = [];
       if (unit === 'kg') {
         qtyLabel.textContent = 'How many kg? *';
         qtyInput.placeholder = '5';
         qtyInput.step = 'any'; qtyInput.min = '0.01';
         priceLabel.textContent = 'Price / kg *';
-        suffix.textContent = 'kg';
-        chipValues = [1, 2, 5, 10, 20];
       } else if (unit === 'boxes') {
         qtyLabel.textContent = 'How many boxes? *';
         qtyInput.placeholder = '2';
         qtyInput.step = '1'; qtyInput.min = '1';
         priceLabel.textContent = 'Price / box *';
-        suffix.textContent = 'boxes';
-        chipValues = [1, 2, 5, 10];
       } else {
-        qtyLabel.textContent = 'How many ' + unit + ' packs? *';
+        qtyLabel.textContent = 'How many packs? *';
         qtyInput.placeholder = '10';
         qtyInput.step = '1'; qtyInput.min = '1';
         priceLabel.textContent = 'Price / pack *';
-        suffix.textContent = 'packs';
-        chipValues = [5, 10, 20, 50];
       }
-      chips.innerHTML = chipValues.map(v =>
-        `<button type="button" onclick="setQtyChip(${v})" class="qty-chip">${v}${unit === 'kg' ? ' kg' : ''}</button>`).join('');
-      calculateSaleTotal();
-    }
-
-    function setQtyChip(v) {
-      document.getElementById('saleQty').value = v;
-      calculateSaleTotal();
-    }
-
-    function stepQty(dir) {
-      const input = document.getElementById('saleQty');
-      const unit = document.getElementById('saleUnit').value;
-      let v = parseFloat(input.value) || 0;
-      v += dir * 1;
-      if (unit === 'kg') { if (v < 0.5) v = 0.5; v = Math.round(v * 2) / 2; }
-      else { if (v < 1) v = 1; v = Math.round(v); }
-      input.value = v;
       calculateSaleTotal();
     }
 
