@@ -187,7 +187,7 @@
 
 
     /* Ledger Records: fixed-height scroll area (page stays short) */
-    .ledger-scroll { max-height: 58dvh; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    .ledger-scroll { max-height: 58dvh; overflow-y: auto !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
     @media (min-width: 1024px) { .ledger-scroll { max-height: 520px; } }
     .ledger-scroll thead th { position: sticky; top: 0; background: #fff; z-index: 5; box-shadow: 0 1px 0 #e7e5e4; }
     .net-hero #statNetBalance { color: #ffffff; }
